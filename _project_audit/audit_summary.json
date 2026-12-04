@@ -1,0 +1,25 @@
+{
+  "project_root": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype",
+  "audit_time": "2026-12-04T02:32:10",
+  "total_files": 116,
+  "total_directories": 38,
+  "total_size_bytes": 54489093,
+  "extension_counts": {
+    ".py": 35,
+    "[no extension]": 1,
+    ".md": 4,
+    ".txt": 2,
+    ".json": 2,
+    ".ps1": 1,
+    ".yaml": 1,
+    ".csv": 66,
+    ".sql": 1,
+    ".png": 1,
+    ".docx": 1,
+    ".pdf": 1
+  },
+  "python_file_count": 35,
+  "csv_file_count": 66,
+  "duplicate_filename_count": 16,
+  "audit_output_dir": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\_project_audit"
+}

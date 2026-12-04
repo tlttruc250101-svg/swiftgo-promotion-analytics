@@ -1,0 +1,7 @@
+specification,outcome,ATT
+linear,observed_orders_in_window,-0.11309839756579909
+linear,discount_spend_vnd,1012.3456790123457
+linear,net_contribution_vnd,-1973.6820583216431
+quadratic,observed_orders_in_window,-0.1057479513831352
+quadratic,discount_spend_vnd,1012.3456790123457
+quadratic,net_contribution_vnd,-1911.2032657689979

@@ -1,0 +1,254 @@
+{
+  "project_version": "3.3.0",
+  "generator_version": "4.0.0",
+  "synthetic_data": true,
+  "checks": {
+    "unique_customer_id": {
+      "status": "PASS",
+      "detail": "Customer primary key is unique."
+    },
+    "unique_order_id": {
+      "status": "PASS",
+      "detail": "Order primary key is unique."
+    },
+    "unique_assignment_customer_campaign": {
+      "status": "PASS",
+      "detail": "One assignment row per customer and campaign."
+    },
+    "unique_outcome_customer_campaign": {
+      "status": "PASS",
+      "detail": "One campaign outcome row per customer and campaign."
+    },
+    "unique_redemption_id": {
+      "status": "PASS",
+      "detail": "Redemption primary key is unique."
+    },
+    "unique_redemption_order": {
+      "status": "PASS",
+      "detail": "At most one voucher redemption per order."
+    },
+    "order_customer_fk": {
+      "status": "PASS",
+      "detail": "All order customer IDs exist in customers."
+    },
+    "assignment_customer_fk": {
+      "status": "PASS",
+      "detail": "All assignment customer IDs exist in customers."
+    },
+    "redemption_order_fk": {
+      "status": "PASS",
+      "detail": "Every redemption references an existing order."
+    },
+    "redemption_customer_fk": {
+      "status": "PASS",
+      "detail": "Every redemption customer exists."
+    },
+    "assignment_binary": {
+      "status": "PASS",
+      "detail": "Treatment indicator is binary."
+    },
+    "assignment_partition": {
+      "status": "PASS",
+      "detail": "Treatment and control partition eligible customers."
+    },
+    "vip_target_matches_ground_truth": {
+      "status": "PASS",
+      "detail": "VIP assignment ground truth matches the observed high-value target."
+    },
+    "vip_target_nonempty": {
+      "status": "PASS",
+      "detail": "Observed high-value VIP target is non-empty."
+    },
+    "payday_stratified_randomization": {
+      "status": "PASS",
+      "detail": "[{\"stratum\": \"Da_Nang|at_risk\", \"n\": 110, \"treatment_share\": 0.8, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Da_Nang|high_value\", \"n\": 56, \"treatment_share\": 0.8035714285714286, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Da_Nang|new_infrequent\", \"n\": 124, \"treatment_share\": 0.7983870967741935, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Da_Nang|regular\", \"n\": 149, \"treatment_share\": 0.7986577181208053, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Hanoi|at_risk\", \"n\": 234, \"treatment_share\": 0.7991452991452992, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Hanoi|high_value\", \"n\": 136, \"treatment_share\": 0.8014705882352942, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Hanoi|new_infrequent\", \"n\": 323, \"treatment_share\": 0.7987616099071208, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Hanoi|regular\", \"n\": 392, \"treatment_share\": 0.8010204081632653, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Ho_Chi_Minh|at_risk\", \"n\": 330, \"treatment_share\": 0.8, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Ho_Chi_Minh|high_value\", \"n\": 229, \"treatment_share\": 0.7991266375545851, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Ho_Chi_Minh|new_infrequent\", \"n\": 517, \"treatment_share\": 0.8007736943907157, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Ho_Chi_Minh|regular\", \"n\": 621, \"treatment_share\": 0.8003220611916264, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Other|at_risk\", \"n\": 58, \"treatment_share\": 0.7931034482758621, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Other|high_value\", \"n\": 35, \"treatment_share\": 0.8, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Other|new_infrequent\", \"n\": 64, \"treatment_share\": 0.796875, \"expected_share\": 0.8, \"pass\": true}, {\"stratum\": \"Other|regular\", \"n\": 102, \"treatment_share\": 0.803921568627451, \"expected_share\": 0.8, \"pass\": true}]"
+    },
+    "exposure_only_treatment": {
+      "status": "PASS",
+      "detail": "Only treatment customers can be exposed."
+    },
+    "redemption_only_exposed": {
+      "status": "PASS",
+      "detail": "Only exposed customers can redeem vouchers."
+    },
+    "incremental_only_exposed": {
+      "status": "PASS",
+      "detail": "Incremental orders only occur among exposed customers."
+    },
+    "incremental_max_one_per_customer_campaign": {
+      "status": "PASS",
+      "detail": "At most one incremental order per customer and campaign."
+    },
+    "redemption_customer_campaign_unique": {
+      "status": "PASS",
+      "detail": "Single-use voucher per customer per campaign."
+    },
+    "incremental_order_count_reconciliation": {
+      "status": "PASS",
+      "detail": "Transaction rows=133; campaign incremental outcomes=133."
+    },
+    "discount_spend_reconciliation": {
+      "status": "PASS",
+      "detail": "Orders=2100000.00; redemptions=2100000.00; outcomes=2100000.00."
+    },
+    "redemption_transaction_link": {
+      "status": "PASS",
+      "detail": "Redemption customer, date and discount match the linked order."
+    },
+    "campaign_order_outcome_reconciliation": {
+      "status": "PASS",
+      "detail": "Campaign observed orders equal baseline transactions plus incremental transactions."
+    },
+    "analytics_no_latent_or_potential_outcome_fields": {
+      "status": "PASS",
+      "detail": "{}"
+    },
+    "monthly_budget_reconciliation": {
+      "status": "PASS",
+      "detail": "Monthly promotion spend reconciles to redemption-date attribution."
+    }
+  },
+  "row_counts": {
+    "customers": 5000,
+    "orders": 50577,
+    "campaign_assignments": 3976,
+    "campaign_outcomes": 3976,
+    "voucher_redemptions": 700,
+    "customer_daily_activity": 1675000,
+    "monthly_promotion_budget": 8
+  },
+  "overall_status": "PASS",
+  "failed_checks": [],
+  "campaign_summary": [
+    {
+      "campaign_id": "PAYDAY_2025_05",
+      "eligible_customers": 3480,
+      "treatment_customers": 2784,
+      "control_customers": 696,
+      "exposed_customers": 1833,
+      "redeemed_customers": 609,
+      "baseline_orders": 2000,
+      "incremental_orders": 131,
+      "discount_spend_vnd": 1827000.0,
+      "incremental_contribution_vnd": 896250.0,
+      "net_incremental_contribution_vnd": -930750.0
+    },
+    {
+      "campaign_id": "VIP_2025_02",
+      "eligible_customers": 496,
+      "treatment_customers": 263,
+      "control_customers": 233,
+      "exposed_customers": 176,
+      "redeemed_customers": 91,
+      "baseline_orders": 703,
+      "incremental_orders": 2,
+      "discount_spend_vnd": 273000.0,
+      "incremental_contribution_vnd": 17000.0,
+      "net_incremental_contribution_vnd": -256000.0
+    }
+  ],
+  "monthly_budget_summary": [
+    {
+      "month": "2025-01",
+      "synthetic_gmv_vnd": 680390000.0,
+      "promotion_spend_vnd": 0.0,
+      "redemption_count": 0,
+      "cap_pct_of_gmv": 0.015,
+      "cap_vnd": 10205850.0,
+      "cap_utilization": 0.0,
+      "remaining_budget_vnd": 10205850.0,
+      "cap_status": "WITHIN_CAP"
+    },
+    {
+      "month": "2025-02",
+      "synthetic_gmv_vnd": 462960000.0,
+      "promotion_spend_vnd": 267000.0,
+      "redemption_count": 89,
+      "cap_pct_of_gmv": 0.015,
+      "cap_vnd": 6944400.0,
+      "cap_utilization": 0.03844824606877484,
+      "remaining_budget_vnd": 6677400.0,
+      "cap_status": "WITHIN_CAP"
+    },
+    {
+      "month": "2025-03",
+      "synthetic_gmv_vnd": 633860000.0,
+      "promotion_spend_vnd": 6000.0,
+      "redemption_count": 2,
+      "cap_pct_of_gmv": 0.015,
+      "cap_vnd": 9507900.0,
+      "cap_utilization": 0.0006310541760010097,
+      "remaining_budget_vnd": 9501900.0,
+      "cap_status": "WITHIN_CAP"
+    },
+    {
+      "month": "2025-04",
+      "synthetic_gmv_vnd": 621390000.0,
+      "promotion_spend_vnd": 0.0,
+      "redemption_count": 0,
+      "cap_pct_of_gmv": 0.015,
+      "cap_vnd": 9320850.0,
+      "cap_utilization": 0.0,
+      "remaining_budget_vnd": 9320850.0,
+      "cap_status": "WITHIN_CAP"
+    },
+    {
+      "month": "2025-05",
+      "synthetic_gmv_vnd": 658150000.0,
+      "promotion_spend_vnd": 951000.0,
+      "redemption_count": 317,
+      "cap_pct_of_gmv": 0.015,
+      "cap_vnd": 9872250.0,
+      "cap_utilization": 0.09633062371799742,
+      "remaining_budget_vnd": 8921250.0,
+      "cap_status": "WITHIN_CAP"
+    },
+    {
+      "month": "2025-06",
+      "synthetic_gmv_vnd": 618750000.0,
+      "promotion_spend_vnd": 876000.0,
+      "redemption_count": 292,
+      "cap_pct_of_gmv": 0.015,
+      "cap_vnd": 9281250.0,
+      "cap_utilization": 0.09438383838383839,
+      "remaining_budget_vnd": 8405250.0,
+      "cap_status": "WITHIN_CAP"
+    },
+    {
+      "month": "2025-07",
+      "synthetic_gmv_vnd": 609270000.0,
+      "promotion_spend_vnd": 0.0,
+      "redemption_count": 0,
+      "cap_pct_of_gmv": 0.015,
+      "cap_vnd": 9139050.0,
+      "cap_utilization": 0.0,
+      "remaining_budget_vnd": 9139050.0,
+      "cap_status": "WITHIN_CAP"
+    },
+    {
+      "month": "2025-08",
+      "synthetic_gmv_vnd": 628860000.0,
+      "promotion_spend_vnd": 0.0,
+      "redemption_count": 0,
+      "cap_pct_of_gmv": 0.015,
+      "cap_vnd": 9432900.0,
+      "cap_utilization": 0.0,
+      "remaining_budget_vnd": 9432900.0,
+      "cap_status": "WITHIN_CAP"
+    }
+  ],
+  "data_period": {
+    "historical_start": "2024-10-01",
+    "analysis_start": "2025-01-01",
+    "analysis_end": "2025-08-31"
+  },
+  "methodological_notes": [
+    "All data are synthetic and are not estimates of Ahamove performance.",
+    "VIP eligibility uses observed high_value segmentation; latent affinity affects assignment probability only.",
+    "Campaign baseline outcomes are reconciled to actual baseline transactions in the observation window.",
+    "Incremental orders are generated only for exposed persuadable treatment customers.",
+    "Voucher redemptions reference actual order IDs and use the linked order date.",
+    "Transaction-level observed_segment is fixed at analysis_start for reporting; campaign outcomes retain point-in-time campaign segments.",
+    "Monthly promotion spend is attributed by redemption date and aggregated across all campaigns."
+  ]
+}

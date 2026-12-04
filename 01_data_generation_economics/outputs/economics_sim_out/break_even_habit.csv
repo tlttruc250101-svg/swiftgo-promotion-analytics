@@ -1,0 +1,6 @@
+segment,net_contribution_if_no_habit,required_habit_orders,break_even_status
+new_infrequent,-53.90530419843208,0.008293123722835704,achievable_under_assumption
+regular,-636.1803481257389,0.09088290687510556,achievable_under_assumption
+high_value,-1119.9193133400745,0.1317552133341264,achievable_under_assumption
+at_risk,109.49991271792237,-0.016222209291544054,already_profitable
+dormant,296.70711864165486,-0.045647249021793054,already_profitable

@@ -1,0 +1,70 @@
+
+project:
+  name: "SwiftGo"
+  environment: "synthetic_portfolio"
+
+local:
+  profile: "development"
+
+  files:
+    - name: "customers"
+      path: "01_data_generation_economics/outputs/main_data_generator_out_development/customers.csv"
+      required: true
+      min_rows: 1
+      expected_columns: [customer_id]
+      primary_key: customer_id
+
+    - name: "orders"
+      path: "01_data_generation_economics/outputs/main_data_generator_out_development/orders.csv"
+      required: true
+      min_rows: 1
+      expected_columns: [order_id]
+      primary_key: order_id
+
+    - name: "campaign_assignments"
+      path: "01_data_generation_economics/outputs/main_data_generator_out_development/campaign_assignments.csv"
+      required: true
+      min_rows: 1
+      expected_columns: [customer_id, campaign_id, eligible, treatment, control]
+
+    - name: "campaign_outcomes"
+      path: "01_data_generation_economics/outputs/main_data_generator_out_development/campaign_outcomes.csv"
+      required: true
+      min_rows: 1
+      expected_columns: [customer_id, campaign_id, eligible, treatment, control]
+
+    - name: "voucher_redemptions"
+      path: "01_data_generation_economics/outputs/main_data_generator_out_development/voucher_redemptions.csv"
+      required: false
+      min_rows: 0
+
+    - name: "customer_daily_activity"
+      path: "01_data_generation_economics/outputs/main_data_generator_out_development/customer_daily_activity.csv"
+      required: false
+      min_rows: 0
+
+  business_reconciliation:
+    - name: "Treatment-control assignment reconciliation"
+      file: "01_data_generation_economics/outputs/main_data_generator_out_development/campaign_assignments.csv"
+      eligible_column: "eligible"
+      treatment_column: "treatment"
+      control_column: "control"
+      positive_value: 1
+
+bigquery:
+  project_id: "thanh-truc-1"
+  location: "asia-southeast1"
+  staging_dataset: "swiftgo_dev"
+  analytics_dataset: "swiftgo_analytics"
+  minimum_staging_tables: 9
+
+  analytics_tables:
+    - dim_campaign
+    - fact_campaign_performance
+    - fact_order_economics
+    - fact_promotion_budget
+
+  analytics_views:
+    - vw_campaign_performance_dashboard
+    - vw_campaign_economics_dashboard
+    - vw_campaign_regional_dashboard

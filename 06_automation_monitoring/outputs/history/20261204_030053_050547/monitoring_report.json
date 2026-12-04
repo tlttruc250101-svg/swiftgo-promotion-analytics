@@ -1,0 +1,146 @@
+{
+  "project": "SwiftGo",
+  "run_id": "20261204_030053_050547",
+  "mode": "bigquery",
+  "started_at": "2026-12-03T20:00:53.715617+00:00",
+  "finished_at": "2026-12-03T20:01:07.896634+00:00",
+  "duration_seconds": 14.181031399872154,
+  "summary": {
+    "overall_status": "PASS",
+    "total_checks": 13,
+    "pass": 13,
+    "warning": 0,
+    "fail": 0
+  },
+  "results": [
+    {
+      "check_name": "BigQuery connection",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": "thanh-truc-1",
+      "expected": "connected",
+      "message": "Both datasets are accessible",
+      "timestamp": "2026-12-03T20:00:58.320526+00:00"
+    },
+    {
+      "check_name": "Staging table count",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": 18,
+      "expected": ">= 9",
+      "message": "Dataset: swiftgo_dev",
+      "timestamp": "2026-12-03T20:00:58.487538+00:00"
+    },
+    {
+      "check_name": "Analytics table: dim_campaign",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": {
+        "type": "TABLE",
+        "rows": 2
+      },
+      "expected": "TABLE with accessible metadata",
+      "message": "thanh-truc-1.swiftgo_analytics.dim_campaign",
+      "timestamp": "2026-12-03T20:00:58.695150+00:00"
+    },
+    {
+      "check_name": "Analytics row count: dim_campaign",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": 2,
+      "expected": "> 0",
+      "message": "thanh-truc-1.swiftgo_analytics.dim_campaign",
+      "timestamp": "2026-12-03T20:00:59.831470+00:00"
+    },
+    {
+      "check_name": "Analytics table: fact_campaign_performance",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": {
+        "type": "TABLE",
+        "rows": 3976
+      },
+      "expected": "TABLE with accessible metadata",
+      "message": "thanh-truc-1.swiftgo_analytics.fact_campaign_performance",
+      "timestamp": "2026-12-03T20:01:00.016423+00:00"
+    },
+    {
+      "check_name": "Analytics row count: fact_campaign_performance",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": 3976,
+      "expected": "> 0",
+      "message": "thanh-truc-1.swiftgo_analytics.fact_campaign_performance",
+      "timestamp": "2026-12-03T20:01:00.900390+00:00"
+    },
+    {
+      "check_name": "Analytics table: fact_order_economics",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": {
+        "type": "TABLE",
+        "rows": 50577
+      },
+      "expected": "TABLE with accessible metadata",
+      "message": "thanh-truc-1.swiftgo_analytics.fact_order_economics",
+      "timestamp": "2026-12-03T20:01:01.107591+00:00"
+    },
+    {
+      "check_name": "Analytics row count: fact_order_economics",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": 50577,
+      "expected": "> 0",
+      "message": "thanh-truc-1.swiftgo_analytics.fact_order_economics",
+      "timestamp": "2026-12-03T20:01:02.299761+00:00"
+    },
+    {
+      "check_name": "Analytics table: fact_promotion_budget",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": {
+        "type": "TABLE",
+        "rows": 8
+      },
+      "expected": "TABLE with accessible metadata",
+      "message": "thanh-truc-1.swiftgo_analytics.fact_promotion_budget",
+      "timestamp": "2026-12-03T20:01:02.491823+00:00"
+    },
+    {
+      "check_name": "Analytics row count: fact_promotion_budget",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": 8,
+      "expected": "> 0",
+      "message": "thanh-truc-1.swiftgo_analytics.fact_promotion_budget",
+      "timestamp": "2026-12-03T20:01:03.344782+00:00"
+    },
+    {
+      "check_name": "Analytics view: vw_campaign_performance_dashboard",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": "VIEW",
+      "expected": "VIEW and query executable",
+      "message": "thanh-truc-1.swiftgo_analytics.vw_campaign_performance_dashboard",
+      "timestamp": "2026-12-03T20:01:04.915229+00:00"
+    },
+    {
+      "check_name": "Analytics view: vw_campaign_economics_dashboard",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": "VIEW",
+      "expected": "VIEW and query executable",
+      "message": "thanh-truc-1.swiftgo_analytics.vw_campaign_economics_dashboard",
+      "timestamp": "2026-12-03T20:01:06.510853+00:00"
+    },
+    {
+      "check_name": "Analytics view: vw_campaign_regional_dashboard",
+      "category": "bigquery",
+      "status": "PASS",
+      "actual": "VIEW",
+      "expected": "VIEW and query executable",
+      "message": "thanh-truc-1.swiftgo_analytics.vw_campaign_regional_dashboard",
+      "timestamp": "2026-12-03T20:01:07.896233+00:00"
+    }
+  ]
+}

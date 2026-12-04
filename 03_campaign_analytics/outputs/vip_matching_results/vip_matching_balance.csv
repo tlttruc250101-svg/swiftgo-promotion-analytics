@@ -1,0 +1,13 @@
+stage,variable,smd,abs_smd
+Before matching - common support,orders_90d,0.39741568359667645,0.39741568359667645
+Before matching - common support,recency_days,-0.3570010905352275,0.3570010905352275
+Before matching - common support,city_Da_Nang,-0.04118239495160976,0.04118239495160976
+Before matching - common support,city_Hanoi,0.020182466103658286,0.020182466103658286
+Before matching - common support,city_Ho_Chi_Minh,0.07536604361506533,0.07536604361506533
+Before matching - common support,city_Other,-0.1245545316760461,0.1245545316760461
+After matching,orders_90d,0.044322817812997115,0.044322817812997115
+After matching,recency_days,0.06734423142534708,0.06734423142534708
+After matching,city_Da_Nang,0.0,0.0
+After matching,city_Hanoi,0.0,0.0
+After matching,city_Ho_Chi_Minh,0.0,0.0
+After matching,city_Other,0.0,0.0

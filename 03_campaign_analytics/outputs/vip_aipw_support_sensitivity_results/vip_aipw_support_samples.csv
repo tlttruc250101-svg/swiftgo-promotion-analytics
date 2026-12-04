@@ -1,0 +1,3 @@
+specification,support_lower,support_upper,treatment_retained,control_retained,treatment_excluded,control_excluded
+linear,0.20520847600662145,0.8419603624219436,243,233,20,0
+quadratic,0.23735517818929316,0.8577688122880188,243,233,20,0

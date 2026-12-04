@@ -1,0 +1,5 @@
+# SwiftGo prototype - Python dependencies
+# economics_check.py needs only pyyaml; economics_sim.py also needs numpy and pandas.
+pyyaml>=6.0
+numpy>=1.26
+pandas>=2.0

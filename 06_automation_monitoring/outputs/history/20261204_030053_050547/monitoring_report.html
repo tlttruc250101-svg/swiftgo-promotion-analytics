@@ -1,0 +1,64 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>SwiftGo Monitoring Report</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          margin: 32px;
+          color: #222;
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          margin-top: 20px;
+        }
+        th, td {
+          border: 1px solid #ddd;
+          padding: 9px;
+          text-align: left;
+          font-size: 13px;
+          overflow-wrap: anywhere;
+        }
+        th {
+          background: #f2f2f2;
+        }
+        .summary {
+          padding: 14px;
+          background: #f7f7f7;
+          margin: 16px 0;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>SwiftGo Monitoring Report</h1>
+      <div class="summary">
+        <h2>Status: PASS</h2>
+        <p>Total: 13</p>
+        <p>PASS: 13</p>
+        <p>WARNING: 0</p>
+        <p>FAIL: 0</p>
+        <p>Run ID: 20261204_030053_050547</p>
+        <p>Mode: bigquery</p>
+        <p>Duration: 14.18s</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Actual</th>
+            <th>Expected</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>BigQuery connection</td><td>bigquery</td><td>PASS</td><td>thanh-truc-1</td><td>connected</td><td>Both datasets are accessible</td></tr><tr><td>Staging table count</td><td>bigquery</td><td>PASS</td><td>18</td><td>&gt;= 9</td><td>Dataset: swiftgo_dev</td></tr><tr><td>Analytics table: dim_campaign</td><td>bigquery</td><td>PASS</td><td>{&#x27;type&#x27;: &#x27;TABLE&#x27;, &#x27;rows&#x27;: 2}</td><td>TABLE with accessible metadata</td><td>thanh-truc-1.swiftgo_analytics.dim_campaign</td></tr><tr><td>Analytics row count: dim_campaign</td><td>bigquery</td><td>PASS</td><td>2</td><td>&gt; 0</td><td>thanh-truc-1.swiftgo_analytics.dim_campaign</td></tr><tr><td>Analytics table: fact_campaign_performance</td><td>bigquery</td><td>PASS</td><td>{&#x27;type&#x27;: &#x27;TABLE&#x27;, &#x27;rows&#x27;: 3976}</td><td>TABLE with accessible metadata</td><td>thanh-truc-1.swiftgo_analytics.fact_campaign_performance</td></tr><tr><td>Analytics row count: fact_campaign_performance</td><td>bigquery</td><td>PASS</td><td>3976</td><td>&gt; 0</td><td>thanh-truc-1.swiftgo_analytics.fact_campaign_performance</td></tr><tr><td>Analytics table: fact_order_economics</td><td>bigquery</td><td>PASS</td><td>{&#x27;type&#x27;: &#x27;TABLE&#x27;, &#x27;rows&#x27;: 50577}</td><td>TABLE with accessible metadata</td><td>thanh-truc-1.swiftgo_analytics.fact_order_economics</td></tr><tr><td>Analytics row count: fact_order_economics</td><td>bigquery</td><td>PASS</td><td>50577</td><td>&gt; 0</td><td>thanh-truc-1.swiftgo_analytics.fact_order_economics</td></tr><tr><td>Analytics table: fact_promotion_budget</td><td>bigquery</td><td>PASS</td><td>{&#x27;type&#x27;: &#x27;TABLE&#x27;, &#x27;rows&#x27;: 8}</td><td>TABLE with accessible metadata</td><td>thanh-truc-1.swiftgo_analytics.fact_promotion_budget</td></tr><tr><td>Analytics row count: fact_promotion_budget</td><td>bigquery</td><td>PASS</td><td>8</td><td>&gt; 0</td><td>thanh-truc-1.swiftgo_analytics.fact_promotion_budget</td></tr><tr><td>Analytics view: vw_campaign_performance_dashboard</td><td>bigquery</td><td>PASS</td><td>VIEW</td><td>VIEW and query executable</td><td>thanh-truc-1.swiftgo_analytics.vw_campaign_performance_dashboard</td></tr><tr><td>Analytics view: vw_campaign_economics_dashboard</td><td>bigquery</td><td>PASS</td><td>VIEW</td><td>VIEW and query executable</td><td>thanh-truc-1.swiftgo_analytics.vw_campaign_economics_dashboard</td></tr><tr><td>Analytics view: vw_campaign_regional_dashboard</td><td>bigquery</td><td>PASS</td><td>VIEW</td><td>VIEW and query executable</td><td>thanh-truc-1.swiftgo_analytics.vw_campaign_regional_dashboard</td></tr>
+        </tbody>
+      </table>
+    </body>
+    </html>
+    

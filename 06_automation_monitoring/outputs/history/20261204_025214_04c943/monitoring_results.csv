@@ -1,0 +1,8 @@
+﻿check_name,category,status,actual,expected,message,timestamp
+customers: file existence,file,FAIL,missing,exists,D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\customers.csv,2026-12-03T19:52:14.322201+00:00
+orders: file existence,file,FAIL,missing,exists,D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\orders.csv,2026-12-03T19:52:14.322534+00:00
+campaign_assignments: file existence,file,FAIL,missing,exists,D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\campaign_assignments.csv,2026-12-03T19:52:14.322858+00:00
+campaign_outcomes: file existence,file,FAIL,missing,exists,D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\campaign_outcomes.csv,2026-12-03T19:52:14.323017+00:00
+voucher_redemptions: file existence,file,WARNING,missing,exists,D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\voucher_redemptions.csv,2026-12-03T19:52:14.323171+00:00
+customer_daily_activity: file existence,file,WARNING,missing,exists,D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\customer_daily_activity.csv,2026-12-03T19:52:14.323321+00:00
+Treatment-control assignment reconciliation,business_reconciliation,WARNING,source file missing,source file available,D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\campaign_assignments.csv,2026-12-03T19:52:14.323513+00:00

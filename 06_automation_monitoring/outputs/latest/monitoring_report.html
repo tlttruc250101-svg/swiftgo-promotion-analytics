@@ -1,0 +1,64 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>SwiftGo Monitoring Report</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          margin: 32px;
+          color: #222;
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          margin-top: 20px;
+        }
+        th, td {
+          border: 1px solid #ddd;
+          padding: 9px;
+          text-align: left;
+          font-size: 13px;
+          overflow-wrap: anywhere;
+        }
+        th {
+          background: #f2f2f2;
+        }
+        .summary {
+          padding: 14px;
+          background: #f7f7f7;
+          margin: 16px 0;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>SwiftGo Monitoring Report</h1>
+      <div class="summary">
+        <h2>Status: PASS</h2>
+        <p>Total: 34</p>
+        <p>PASS: 34</p>
+        <p>WARNING: 0</p>
+        <p>FAIL: 0</p>
+        <p>Run ID: 20261204_030133_f0cff6</p>
+        <p>Mode: all</p>
+        <p>Duration: 9.09s</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Actual</th>
+            <th>Expected</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>customers: file existence</td><td>file</td><td>PASS</td><td>exists</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\01_data_generation_economics\outputs\main_data_generator_out_development\customers.csv</td></tr><tr><td>customers: minimum row count</td><td>data_quality</td><td>PASS</td><td>5000</td><td>&gt;= 1</td><td>CSV row count validation</td></tr><tr><td>customers: schema validation</td><td>data_quality</td><td>PASS</td><td>[&#x27;customer_id&#x27;, &#x27;city&#x27;, &#x27;registration_date&#x27;]</td><td>[&#x27;customer_id&#x27;]</td><td>Required columns are present</td></tr><tr><td>customers: primary key uniqueness</td><td>data_quality</td><td>PASS</td><td>{&#x27;null_count&#x27;: 0, &#x27;duplicate_count&#x27;: 0}</td><td>{&#x27;null_count&#x27;: 0, &#x27;duplicate_count&#x27;: 0}</td><td>Primary key validation</td></tr><tr><td>orders: file existence</td><td>file</td><td>PASS</td><td>exists</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\01_data_generation_economics\outputs\main_data_generator_out_development\orders.csv</td></tr><tr><td>orders: minimum row count</td><td>data_quality</td><td>PASS</td><td>50577</td><td>&gt;= 1</td><td>CSV row count validation</td></tr><tr><td>orders: schema validation</td><td>data_quality</td><td>PASS</td><td>[&#x27;order_id&#x27;, &#x27;customer_id&#x27;, &#x27;order_date&#x27;, &#x27;city&#x27;, &#x27;campaign_id&#x27;, &#x27;redemption_id&#x27;, &#x27;discount_vnd&#x27;, &#x27;observed_segment&#x27;, &#x27;aov_vnd&#x27;, &#x27;gross_merchandise_value_vnd&#x27;, &#x27;delivery_fee_vnd&#x27;, &#x27;merchant_commission_vnd&#x27;, &#x27;fulfillment_cost_vnd&#x27;, &#x27;payment_support_cost_vnd&#x27;, &#x27;contribution_margin_vnd&#x27;, &#x27;net_contribution_after_promo_vnd&#x27;]</td><td>[&#x27;order_id&#x27;]</td><td>Required columns are present</td></tr><tr><td>orders: primary key uniqueness</td><td>data_quality</td><td>PASS</td><td>{&#x27;null_count&#x27;: 0, &#x27;duplicate_count&#x27;: 0}</td><td>{&#x27;null_count&#x27;: 0, &#x27;duplicate_count&#x27;: 0}</td><td>Primary key validation</td></tr><tr><td>campaign_assignments: file existence</td><td>file</td><td>PASS</td><td>exists</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\01_data_generation_economics\outputs\main_data_generator_out_development\campaign_assignments.csv</td></tr><tr><td>campaign_assignments: minimum row count</td><td>data_quality</td><td>PASS</td><td>3976</td><td>&gt;= 1</td><td>CSV row count validation</td></tr><tr><td>campaign_assignments: schema validation</td><td>data_quality</td><td>PASS</td><td>[&#x27;customer_id&#x27;, &#x27;campaign_id&#x27;, &#x27;eligible&#x27;, &#x27;treatment&#x27;, &#x27;control&#x27;, &#x27;assignment_stratum&#x27;, &#x27;city&#x27;, &#x27;observed_segment&#x27;, &#x27;orders_90d&#x27;, &#x27;recency_days&#x27;]</td><td>[&#x27;customer_id&#x27;, &#x27;campaign_id&#x27;, &#x27;eligible&#x27;, &#x27;treatment&#x27;, &#x27;control&#x27;]</td><td>Required columns are present</td></tr><tr><td>campaign_outcomes: file existence</td><td>file</td><td>PASS</td><td>exists</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\01_data_generation_economics\outputs\main_data_generator_out_development\campaign_outcomes.csv</td></tr><tr><td>campaign_outcomes: minimum row count</td><td>data_quality</td><td>PASS</td><td>3976</td><td>&gt;= 1</td><td>CSV row count validation</td></tr><tr><td>campaign_outcomes: schema validation</td><td>data_quality</td><td>PASS</td><td>[&#x27;customer_id&#x27;, &#x27;campaign_id&#x27;, &#x27;eligible&#x27;, &#x27;treatment&#x27;, &#x27;control&#x27;, &#x27;assignment_stratum&#x27;, &#x27;city&#x27;, &#x27;observed_segment&#x27;, &#x27;orders_90d&#x27;, &#x27;recency_days&#x27;, &#x27;baseline_order_count&#x27;, &#x27;exposed&#x27;, &#x27;redeemed&#x27;, &#x27;observed_orders_in_window&#x27;, &#x27;discount_vnd&#x27;, &#x27;discount_spend_vnd&#x27;, &#x27;aov_vnd&#x27;, &#x27;contribution_margin_per_order_vnd&#x27;, &#x27;baseline_contribution_vnd&#x27;]</td><td>[&#x27;customer_id&#x27;, &#x27;campaign_id&#x27;, &#x27;eligible&#x27;, &#x27;treatment&#x27;, &#x27;control&#x27;]</td><td>Required columns are present</td></tr><tr><td>voucher_redemptions: file existence</td><td>file</td><td>PASS</td><td>exists</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\01_data_generation_economics\outputs\main_data_generator_out_development\voucher_redemptions.csv</td></tr><tr><td>voucher_redemptions: minimum row count</td><td>data_quality</td><td>PASS</td><td>700</td><td>&gt;= 0</td><td>CSV row count validation</td></tr><tr><td>voucher_redemptions: schema validation</td><td>data_quality</td><td>PASS</td><td>[&#x27;redemption_id&#x27;, &#x27;order_id&#x27;, &#x27;customer_id&#x27;, &#x27;campaign_id&#x27;, &#x27;redemption_date&#x27;, &#x27;discount_vnd&#x27;]</td><td>[]</td><td>Required columns are present</td></tr><tr><td>customer_daily_activity: file existence</td><td>file</td><td>PASS</td><td>exists</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\01_data_generation_economics\outputs\main_data_generator_out_development\customer_daily_activity.csv</td></tr><tr><td>customer_daily_activity: minimum row count</td><td>data_quality</td><td>PASS</td><td>1675000</td><td>&gt;= 0</td><td>CSV row count validation</td></tr><tr><td>customer_daily_activity: schema validation</td><td>data_quality</td><td>PASS</td><td>[&#x27;customer_id&#x27;, &#x27;activity_date&#x27;, &#x27;orders&#x27;, &#x27;active&#x27;]</td><td>[]</td><td>Required columns are present</td></tr><tr><td>Treatment-control assignment reconciliation</td><td>business_reconciliation</td><td>PASS</td><td>{&#x27;total_source_rows&#x27;: 3976, &#x27;eligible_assignments&#x27;: 3976, &#x27;treatment&#x27;: 3047, &#x27;control&#x27;: 929, &#x27;overlap&#x27;: 0, &#x27;unassigned&#x27;: 0, &#x27;invalid_group_values&#x27;: 0}</td><td>{&#x27;eligible_assignments&#x27;: &#x27;Treatment + Control&#x27;, &#x27;overlap&#x27;: 0, &#x27;unassigned&#x27;: 0, &#x27;invalid_group_values&#x27;: 0}</td><td>Treatment-control assignment is mutually exclusive and exhaustive.</td></tr><tr><td>BigQuery connection</td><td>bigquery</td><td>PASS</td><td>thanh-truc-1</td><td>connected</td><td>Both datasets are accessible</td></tr><tr><td>Staging table count</td><td>bigquery</td><td>PASS</td><td>18</td><td>&gt;= 9</td><td>Dataset: swiftgo_dev</td></tr><tr><td>Analytics table: dim_campaign</td><td>bigquery</td><td>PASS</td><td>{&#x27;type&#x27;: &#x27;TABLE&#x27;, &#x27;rows&#x27;: 2}</td><td>TABLE with accessible metadata</td><td>thanh-truc-1.swiftgo_analytics.dim_campaign</td></tr><tr><td>Analytics row count: dim_campaign</td><td>bigquery</td><td>PASS</td><td>2</td><td>&gt; 0</td><td>thanh-truc-1.swiftgo_analytics.dim_campaign</td></tr><tr><td>Analytics table: fact_campaign_performance</td><td>bigquery</td><td>PASS</td><td>{&#x27;type&#x27;: &#x27;TABLE&#x27;, &#x27;rows&#x27;: 3976}</td><td>TABLE with accessible metadata</td><td>thanh-truc-1.swiftgo_analytics.fact_campaign_performance</td></tr><tr><td>Analytics row count: fact_campaign_performance</td><td>bigquery</td><td>PASS</td><td>3976</td><td>&gt; 0</td><td>thanh-truc-1.swiftgo_analytics.fact_campaign_performance</td></tr><tr><td>Analytics table: fact_order_economics</td><td>bigquery</td><td>PASS</td><td>{&#x27;type&#x27;: &#x27;TABLE&#x27;, &#x27;rows&#x27;: 50577}</td><td>TABLE with accessible metadata</td><td>thanh-truc-1.swiftgo_analytics.fact_order_economics</td></tr><tr><td>Analytics row count: fact_order_economics</td><td>bigquery</td><td>PASS</td><td>50577</td><td>&gt; 0</td><td>thanh-truc-1.swiftgo_analytics.fact_order_economics</td></tr><tr><td>Analytics table: fact_promotion_budget</td><td>bigquery</td><td>PASS</td><td>{&#x27;type&#x27;: &#x27;TABLE&#x27;, &#x27;rows&#x27;: 8}</td><td>TABLE with accessible metadata</td><td>thanh-truc-1.swiftgo_analytics.fact_promotion_budget</td></tr><tr><td>Analytics row count: fact_promotion_budget</td><td>bigquery</td><td>PASS</td><td>8</td><td>&gt; 0</td><td>thanh-truc-1.swiftgo_analytics.fact_promotion_budget</td></tr><tr><td>Analytics view: vw_campaign_performance_dashboard</td><td>bigquery</td><td>PASS</td><td>VIEW</td><td>VIEW and query executable</td><td>thanh-truc-1.swiftgo_analytics.vw_campaign_performance_dashboard</td></tr><tr><td>Analytics view: vw_campaign_economics_dashboard</td><td>bigquery</td><td>PASS</td><td>VIEW</td><td>VIEW and query executable</td><td>thanh-truc-1.swiftgo_analytics.vw_campaign_economics_dashboard</td></tr><tr><td>Analytics view: vw_campaign_regional_dashboard</td><td>bigquery</td><td>PASS</td><td>VIEW</td><td>VIEW and query executable</td><td>thanh-truc-1.swiftgo_analytics.vw_campaign_regional_dashboard</td></tr>
+        </tbody>
+      </table>
+    </body>
+    </html>
+    

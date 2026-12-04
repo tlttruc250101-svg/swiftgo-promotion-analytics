@@ -1,0 +1,19 @@
+﻿section,item,recommended_design,business_rationale,implementation_notes
+Objective,Experiment objective,Determine whether Payday promotion generates positive incremental net contribution.,Previous test showed order uplift but did not establish positive incremental net contribution.,Treat this as a new randomized experiment.
+Hypothesis,Primary hypothesis,"A 3,000 VND voucher increases net contribution per assigned eligible customer versus no voucher.",Order growth alone is insufficient if discount costs exceed incremental contribution.,Pre-register the hypothesis and analysis plan.
+Population,Eligible population,Customers satisfying campaign eligibility rules before random assignment.,Eligibility must be determined before assignment.,Freeze eligibility rules and customer list before randomization.
+Randomization,Assignment method,Random assignment stratified by city and pre-campaign customer segment.,Stratification improves comparability across important groups.,Use city x segment strata and verify both arms exist in each stratum.
+Randomization,Treatment allocation,Start with 50% treatment and 50% control.,Balanced allocation is generally efficient for a two-arm comparison.,Confirm allocation after sample-size and budget calculations.
+Treatment,Treatment group,"Eligible customers receive a 3,000 VND voucher.",Test the existing incentive before adding more treatment variations.,Keep voucher rules consistent.
+Treatment,Control group,Eligible customers receive no Payday voucher during the test.,Provides a counterfactual for the promotion.,Prevent control customers from receiving the test voucher through other channels.
+Measurement,Primary KPI,ITT incremental net contribution per assigned eligible customer.,Includes discount costs and non-redeemers.,Treatment mean minus control mean; include every assigned customer.
+Measurement,Secondary KPIs,Incremental orders; gross contribution; discount spend; exposure; redemption.,Explains the mechanisms behind the primary financial outcome.,"Exposure and redemption are diagnostic, not substitutes for ITT."
+Measurement,Observation window,14-day primary observation and separate 60-day follow-up.,Separates immediate campaign impact from longer-term activity.,Define exact dates before launch.
+Analysis,Primary analysis,ITT treatment-control difference with 95% confidence interval.,Preserves the benefits of random assignment.,Do not condition the primary analysis on exposure or redemption.
+Analysis,Pre-treatment covariates,"orders_90d, recency_days, city, and pre-campaign segment.",Can improve precision and support balance checks.,Do not use baseline_order_count from the campaign observation window.
+Sample Size,Power calculation,Calculate sample size using customer-level outcome SD and business MDE.,Ensures sufficient power to detect a commercially meaningful effect.,Planning defaults: alpha 0.05 and power 0.80.
+Guardrails,Financial guardrails,Set maximum discount budget and monitor spend and utilization.,Limits financial exposure.,Budget cap must be approved by the business owner.
+Guardrails,Operational guardrails,"Monitor voucher abuse, complaints, cancellations, and operational capacity.",Protects customer experience and operations.,Agree thresholds with relevant owners before launch.
+Decision Rules,Scale,"Consider scaling if incremental net contribution is positive, its 95% CI excludes zero, and guardrails are met.",Requires evidence of financial value.,Review budget capacity and pre-specified segment results.
+Decision Rules,Optimize or retest,"If results are inconclusive, refine incentive or targeting and test again.",An inconclusive result is not proof of no value.,Use a separately powered experiment for new treatment variants.
+Decision Rules,Stop or redesign,Stop or redesign if financial loss or operational guardrails breach pre-agreed thresholds.,Protects budget and customer experience.,Define monitoring and stopping rules before launch.

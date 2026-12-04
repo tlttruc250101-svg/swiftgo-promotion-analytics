@@ -1,0 +1,337 @@
+SWIFTGO PROJECT STRUCTURE AUDIT
+========================================================================
+Project root: D:\Bao\3. PhD Application\Ahamove\Prototype
+Audit time: 2026-12-04T02:32:10
+
+1. OVERALL SUMMARY
+------------------------------------------------------------------------
+Total files: 116
+Total directories: 38
+Total file size: 51.96 MB
+Python files: 35
+CSV files: 66
+
+2. FILE COUNTS BY EXTENSION
+------------------------------------------------------------------------
+.csv                       66
+.py                        35
+.md                         4
+.txt                        2
+.json                       2
+[no extension]              1
+.ps1                        1
+.yaml                       1
+.sql                        1
+.png                        1
+.docx                       1
+.pdf                        1
+
+3. TOP-LEVEL CONTENTS
+------------------------------------------------------------------------
+[DIR]  .venv/
+[DIR]  01_data_generation_economics/
+[DIR]  02_data_engineering_bigquery/
+[DIR]  03_campaign_analytics/
+[DIR]  04_bi_dashboard/
+[DIR]  05_commercial/
+[DIR]  __pycache__/
+[DIR]  backup_campaign_scripts_20261204/
+[DIR]  backup_commercial_scripts_20261204/
+[DIR]  docs/
+[FILE] audit_project.py (15.66 KB)
+[FILE] gitignore (47.00 B)
+[FILE] README.md (8.73 KB)
+[FILE] requirements.txt (164.00 B)
+[FILE] settings.json (136.00 B)
+[FILE] setup_env.ps1 (1.76 KB)
+
+4. DIRECTORY TREE
+------------------------------------------------------------------------
+Prototype/
+├── 01_data_generation_economics/
+│   ├── config/
+│   │   └── config.yaml
+│   ├── outputs/
+│   │   ├── calibration_out/
+│   │   │   ├── vip_assignment_grid.csv
+│   │   │   ├── vip_assignment_selected.csv
+│   │   │   └── vip_clipping_sensitivity.csv
+│   │   ├── economics_check_out/
+│   │   │   ├── break_even_habit.csv
+│   │   │   ├── campaign_economics.csv
+│   │   │   ├── payday_power.csv
+│   │   │   └── structural_breakeven.csv
+│   │   ├── economics_sim_out/
+│   │   │   ├── break_even_habit.csv
+│   │   │   ├── campaign_economics.csv
+│   │   │   ├── monthly_gmv_and_cap.csv
+│   │   │   ├── payday_power.csv
+│   │   │   ├── structural_breakeven.csv
+│   │   │   └── vip_expected_vs_conservative.csv
+│   │   ├── main_data_generator_out_development/
+│   │   │   ├── ground_truth/
+│   │   │   │   ├── ground_truth_campaign_outcomes.csv
+│   │   │   │   ├── ground_truth_customers.csv
+│   │   │   │   └── ground_truth_orders.csv
+│   │   │   ├── campaign_assignments.csv
+│   │   │   ├── campaign_assignments_bq.csv
+│   │   │   ├── campaign_outcomes.csv
+│   │   │   ├── campaign_outcomes_bq.csv
+│   │   │   ├── campaigns.csv
+│   │   │   ├── customer_daily_activity.csv
+│   │   │   ├── customers.csv
+│   │   │   ├── monthly_promotion_budget.csv
+│   │   │   ├── monthly_promotion_budget_bq.csv
+│   │   │   ├── monthly_promotion_budget_bq2.csv
+│   │   │   ├── orders.csv
+│   │   │   ├── qa_report.json
+│   │   │   ├── regions.csv
+│   │   │   ├── schema_header_audit.csv
+│   │   │   └── voucher_redemptions.csv
+│   │   └── main_data_generator_out_main/
+│   └── scripts/
+│       ├── calibrate_design.py
+│       ├── economics_check.py
+│       ├── economics_sim.py
+│       └── main_data_generator.py
+├── 02_data_engineering_bigquery/
+│   ├── scripts/
+│   │   ├── convert_staging_tables.py
+│   │   ├── create_tables_bigquery.py
+│   │   ├── load_csv_to_bigquery.py
+│   │   ├── normalize_int64_csv.py
+│   │   └── normalize_monthly_budget.py
+│   └── sql/
+│       ├── 00_schema/
+│       │   └── schema.sql
+│       ├── 01_staging/
+│       ├── 02_intermediate/
+│       ├── 03_marts/
+│       └── 04_quality_checks/
+├── 03_campaign_analytics/
+│   ├── inputs/
+│   │   ├── payday_interaction_analysis.csv
+│   │   ├── vip_campaign_outcomes.csv
+│   │   └── vip_propensity_input.csv
+│   ├── outputs/
+│   │   ├── payday_interaction_results/
+│   │   │   ├── model_coefficients.csv
+│   │   │   ├── pairwise_interaction_contrasts.csv
+│   │   │   ├── segment_descriptive.csv
+│   │   │   └── segment_treatment_effects.csv
+│   │   ├── vip_aipw_sensitivity_results/
+│   │   │   ├── vip_aipw_sensitivity_diagnostics.csv
+│   │   │   ├── vip_aipw_sensitivity_estimates.csv
+│   │   │   └── vip_aipw_sensitivity_point_estimates.csv
+│   │   ├── vip_aipw_support_sensitivity_results/
+│   │   │   ├── vip_aipw_support_samples.csv
+│   │   │   └── vip_aipw_support_sensitivity.csv
+│   │   ├── vip_att_aipw_results/
+│   │   │   ├── vip_att_aipw_analysis_sample.csv
+│   │   │   ├── vip_att_aipw_diagnostics.csv
+│   │   │   └── vip_att_aipw_estimates.csv
+│   │   ├── vip_att_ipw_results/
+│   │   │   ├── vip_att_ipw_analysis_sample.csv
+│   │   │   ├── vip_att_ipw_balance.csv
+│   │   │   ├── vip_att_ipw_estimates.csv
+│   │   │   └── vip_att_ipw_weight_diagnostics.csv
+│   │   ├── vip_att_results/
+│   │   │   ├── control_reuse_frequency.csv
+│   │   │   ├── control_reuse_summary.csv
+│   │   │   ├── matched_control_weighted_outcomes.csv
+│   │   │   ├── matched_treated_outcomes.csv
+│   │   │   ├── vip_att_cluster_robust_results.csv
+│   │   │   ├── vip_att_estimates.csv
+│   │   │   └── vip_att_matched_pair_differences.csv
+│   │   ├── vip_matching_results/
+│   │   │   ├── vip_matched_pairs.csv
+│   │   │   ├── vip_matched_sample.csv
+│   │   │   ├── vip_matching_balance.csv
+│   │   │   └── vip_matching_summary.csv
+│   │   └── vip_propensity_results/
+│   │       ├── common_support_range_check.csv
+│   │       ├── logistic_model_summary.txt
+│   │       ├── propensity_score_distribution.png
+│   │       ├── propensity_score_summary.csv
+│   │       └── vip_propensity_scores.csv
+│   └── scripts/
+│       ├── payday_interaction_analysis.py
+│       ├── vip_aipw_sensitivity.py
+│       ├── vip_aipw_support_sensitivity.py
+│       ├── vip_att_aipw.py
+│       ├── vip_att_analysis.py
+│       ├── vip_att_cluster_inference.py
+│       ├── vip_att_ipw.py
+│       ├── vip_matching_balance.py
+│       └── vip_propensity.py
+├── 04_bi_dashboard/
+│   ├── KẾT QUẢ PHÂN TÍCH MARKETING CAMPAIGN TRÊN LOOKER STUDIO.docx
+│   └── SwiftGo_–_Promotion_&_Commercial_Performance_Dashboard.pdf
+├── 05_commercial/
+│   ├── archive/
+│   │   └── create_decision_log.py
+│   ├── outputs/
+│   │   ├── commercial_decision_log.csv
+│   │   ├── payday_sample_size_results.csv
+│   │   └── payday_test_plan.csv
+│   └── scripts/
+│       ├── calculate_payday_sample_size.py
+│       ├── commercial_analysis.py
+│       └── create_payday_test_plan.py
+├── backup_campaign_scripts_20261204/
+│   ├── payday_interaction_analysis.py
+│   ├── vip_aipw_sensitivity.py
+│   ├── vip_aipw_support_sensitivity.py
+│   ├── vip_att_aipw.py
+│   ├── vip_att_analysis.py
+│   ├── vip_att_cluster_inference.py
+│   ├── vip_att_ipw.py
+│   ├── vip_matching_balance.py
+│   └── vip_propensity.py
+├── backup_commercial_scripts_20261204/
+│   ├── calculate_payday_sample_size.py
+│   ├── commercial_analysis.py
+│   └── create_payday_test_plan.py
+├── docs/
+│   ├── limitations.md
+│   ├── methodology.md
+│   └── runbook.md
+├── audit_project.py
+├── gitignore
+├── README.md
+├── requirements.txt
+├── settings.json
+└── setup_env.ps1
+
+5. PYTHON SYNTAX CHECK
+------------------------------------------------------------------------
+OK: 35
+
+6. CSV DATA FILES
+------------------------------------------------------------------------
+01_data_generation_economics\outputs\calibration_out\vip_assignment_grid.csv | 71.43 KB | columns=84 | rows=48 | Counted
+01_data_generation_economics\outputs\calibration_out\vip_assignment_selected.csv | 7.89 KB | columns=28 | rows=16 | Counted
+01_data_generation_economics\outputs\calibration_out\vip_clipping_sensitivity.csv | 11.15 KB | columns=14 | rows=48 | Counted
+01_data_generation_economics\outputs\economics_check_out\break_even_habit.csv | 455.00 B | columns=4 | rows=5 | Counted
+01_data_generation_economics\outputs\economics_check_out\campaign_economics.csv | 3.17 KB | columns=19 | rows=12 | Counted
+01_data_generation_economics\outputs\economics_check_out\payday_power.csv | 190.00 B | columns=2 | rows=8 | Counted
+01_data_generation_economics\outputs\economics_check_out\structural_breakeven.csv | 984.00 B | columns=11 | rows=5 | Counted
+01_data_generation_economics\outputs\economics_sim_out\break_even_habit.csv | 455.00 B | columns=4 | rows=5 | Counted
+01_data_generation_economics\outputs\economics_sim_out\campaign_economics.csv | 5.76 KB | columns=24 | rows=18 | Counted
+01_data_generation_economics\outputs\economics_sim_out\monthly_gmv_and_cap.csv | 242.00 B | columns=3 | rows=5 | Counted
+01_data_generation_economics\outputs\economics_sim_out\payday_power.csv | 228.00 B | columns=2 | rows=9 | Counted
+01_data_generation_economics\outputs\economics_sim_out\structural_breakeven.csv | 984.00 B | columns=11 | rows=5 | Counted
+01_data_generation_economics\outputs\economics_sim_out\vip_expected_vs_conservative.csv | 400.00 B | columns=10 | rows=2 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\campaign_assignments.csv | 298.48 KB | columns=10 | rows=3976 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\campaign_assignments_bq.csv | 290.72 KB | columns=10 | rows=3976 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\campaign_outcomes.csv | 457.64 KB | columns=19 | rows=3976 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\campaign_outcomes_bq.csv | 449.87 KB | columns=19 | rows=3976 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\campaigns.csv | 355.00 B | columns=10 | rows=2 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\customer_daily_activity.csv | 39.94 MB | columns=4 | rows=1675000 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\customers.csv | 147.59 KB | columns=3 | rows=5000 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\ground_truth\ground_truth_campaign_outcomes.csv | 500.84 KB | columns=16 | rows=3976 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\ground_truth\ground_truth_customers.csv | 472.19 KB | columns=6 | rows=5000 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\ground_truth\ground_truth_orders.csv | 1.17 MB | columns=4 | rows=50577 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\monthly_promotion_budget.csv | 768.00 B | columns=9 | rows=8 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\monthly_promotion_budget_bq.csv | 792.00 B | columns=9 | rows=8 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\monthly_promotion_budget_bq2.csv | 790.00 B | columns=9 | rows=8 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\orders.csv | 5.78 MB | columns=16 | rows=50577 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\regions.csv | 76.00 B | columns=2 | rows=4 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\schema_header_audit.csv | 1.60 KB | columns=5 | rows=9 | Counted
+01_data_generation_economics\outputs\main_data_generator_out_development\voucher_redemptions.csv | 56.43 KB | columns=6 | rows=700 | Counted
+03_campaign_analytics\inputs\payday_interaction_analysis.csv | 303.28 KB | columns=12 | rows=3480 | Counted
+03_campaign_analytics\inputs\vip_campaign_outcomes.csv | 23.65 KB | columns=9 | rows=496 | Counted
+03_campaign_analytics\inputs\vip_propensity_input.csv | 18.11 KB | columns=6 | rows=496 | Counted
+03_campaign_analytics\outputs\payday_interaction_results\model_coefficients.csv | 2.08 KB | columns=4 | rows=20 | Counted
+03_campaign_analytics\outputs\payday_interaction_results\pairwise_interaction_contrasts.csv | 1017.00 B | columns=9 | rows=6 | Counted
+03_campaign_analytics\outputs\payday_interaction_results\segment_descriptive.csv | 474.00 B | columns=5 | rows=8 | Counted
+03_campaign_analytics\outputs\payday_interaction_results\segment_treatment_effects.csv | 681.00 B | columns=8 | rows=4 | Counted
+03_campaign_analytics\outputs\vip_aipw_sensitivity_results\vip_aipw_sensitivity_diagnostics.csv | 689.00 B | columns=6 | rows=6 | Counted
+03_campaign_analytics\outputs\vip_aipw_sensitivity_results\vip_aipw_sensitivity_estimates.csv | 759.00 B | columns=7 | rows=6 | Counted
+03_campaign_analytics\outputs\vip_aipw_sensitivity_results\vip_aipw_sensitivity_point_estimates.csv | 335.00 B | columns=3 | rows=6 | Counted
+03_campaign_analytics\outputs\vip_aipw_support_sensitivity_results\vip_aipw_support_samples.csv | 238.00 B | columns=7 | rows=2 | Counted
+03_campaign_analytics\outputs\vip_aipw_support_sensitivity_results\vip_aipw_support_sensitivity.csv | 911.00 B | columns=9 | rows=6 | Counted
+03_campaign_analytics\outputs\vip_att_aipw_results\vip_att_aipw_analysis_sample.csv | 61.10 KB | columns=18 | rows=476 | Counted
+03_campaign_analytics\outputs\vip_att_aipw_results\vip_att_aipw_diagnostics.csv | 382.00 B | columns=5 | rows=3 | Counted
+03_campaign_analytics\outputs\vip_att_aipw_results\vip_att_aipw_estimates.csv | 392.00 B | columns=6 | rows=3 | Counted
+03_campaign_analytics\outputs\vip_att_ipw_results\vip_att_ipw_analysis_sample.csv | 72.47 KB | columns=24 | rows=476 | Counted
+03_campaign_analytics\outputs\vip_att_ipw_results\vip_att_ipw_balance.csv | 500.00 B | columns=4 | rows=6 | Counted
+03_campaign_analytics\outputs\vip_att_ipw_results\vip_att_ipw_estimates.csv | 387.00 B | columns=6 | rows=3 | Counted
+03_campaign_analytics\outputs\vip_att_ipw_results\vip_att_ipw_weight_diagnostics.csv | 202.00 B | columns=5 | rows=1 | Counted
+03_campaign_analytics\outputs\vip_att_results\control_reuse_frequency.csv | 1.32 KB | columns=2 | rows=110 | Counted
+03_campaign_analytics\outputs\vip_att_results\control_reuse_summary.csv | 94.00 B | columns=5 | rows=1 | Counted
+03_campaign_analytics\outputs\vip_att_results\matched_control_weighted_outcomes.csv | 6.18 KB | columns=11 | rows=110 | Counted
+03_campaign_analytics\outputs\vip_att_results\matched_treated_outcomes.csv | 12.68 KB | columns=10 | rows=237 | Counted
+03_campaign_analytics\outputs\vip_att_results\vip_att_cluster_robust_results.csv | 528.00 B | columns=9 | rows=3 | Counted
+03_campaign_analytics\outputs\vip_att_results\vip_att_estimates.csv | 560.00 B | columns=9 | rows=3 | Counted
+03_campaign_analytics\outputs\vip_att_results\vip_att_matched_pair_differences.csv | 33.29 KB | columns=21 | rows=237 | Counted
+03_campaign_analytics\outputs\vip_matching_results\vip_matched_pairs.csv | 26.47 KB | columns=12 | rows=237 | Counted
+03_campaign_analytics\outputs\vip_matching_results\vip_matched_sample.csv | 43.60 KB | columns=12 | rows=347 | Counted
+03_campaign_analytics\outputs\vip_matching_results\vip_matching_balance.csv | 835.00 B | columns=4 | rows=12 | Counted
+03_campaign_analytics\outputs\vip_matching_results\vip_matching_summary.csv | 204.00 B | columns=7 | rows=1 | Counted
+03_campaign_analytics\outputs\vip_propensity_results\common_support_range_check.csv | 125.00 B | columns=5 | rows=2 | Counted
+03_campaign_analytics\outputs\vip_propensity_results\propensity_score_summary.csv | 437.00 B | columns=12 | rows=2 | Counted
+03_campaign_analytics\outputs\vip_propensity_results\vip_propensity_scores.csv | 47.03 KB | columns=9 | rows=496 | Counted
+05_commercial\outputs\commercial_decision_log.csv | 2.96 KB | columns=9 | rows=6 | Counted
+05_commercial\outputs\payday_sample_size_results.csv | 279.00 B | columns=9 | rows=3 | Counted
+05_commercial\outputs\payday_test_plan.csv | 3.87 KB | columns=5 | rows=18 | Counted
+
+7. DUPLICATE FILENAMES
+------------------------------------------------------------------------
+break_even_habit.csv (2 copies)
+    - 01_data_generation_economics\outputs\economics_check_out\break_even_habit.csv
+    - 01_data_generation_economics\outputs\economics_sim_out\break_even_habit.csv
+calculate_payday_sample_size.py (2 copies)
+    - 05_commercial\scripts\calculate_payday_sample_size.py
+    - backup_commercial_scripts_20261204\calculate_payday_sample_size.py
+campaign_economics.csv (2 copies)
+    - 01_data_generation_economics\outputs\economics_check_out\campaign_economics.csv
+    - 01_data_generation_economics\outputs\economics_sim_out\campaign_economics.csv
+commercial_analysis.py (2 copies)
+    - 05_commercial\scripts\commercial_analysis.py
+    - backup_commercial_scripts_20261204\commercial_analysis.py
+create_payday_test_plan.py (2 copies)
+    - 05_commercial\scripts\create_payday_test_plan.py
+    - backup_commercial_scripts_20261204\create_payday_test_plan.py
+payday_interaction_analysis.py (2 copies)
+    - 03_campaign_analytics\scripts\payday_interaction_analysis.py
+    - backup_campaign_scripts_20261204\payday_interaction_analysis.py
+payday_power.csv (2 copies)
+    - 01_data_generation_economics\outputs\economics_check_out\payday_power.csv
+    - 01_data_generation_economics\outputs\economics_sim_out\payday_power.csv
+structural_breakeven.csv (2 copies)
+    - 01_data_generation_economics\outputs\economics_check_out\structural_breakeven.csv
+    - 01_data_generation_economics\outputs\economics_sim_out\structural_breakeven.csv
+vip_aipw_sensitivity.py (2 copies)
+    - 03_campaign_analytics\scripts\vip_aipw_sensitivity.py
+    - backup_campaign_scripts_20261204\vip_aipw_sensitivity.py
+vip_aipw_support_sensitivity.py (2 copies)
+    - 03_campaign_analytics\scripts\vip_aipw_support_sensitivity.py
+    - backup_campaign_scripts_20261204\vip_aipw_support_sensitivity.py
+vip_att_aipw.py (2 copies)
+    - 03_campaign_analytics\scripts\vip_att_aipw.py
+    - backup_campaign_scripts_20261204\vip_att_aipw.py
+vip_att_analysis.py (2 copies)
+    - 03_campaign_analytics\scripts\vip_att_analysis.py
+    - backup_campaign_scripts_20261204\vip_att_analysis.py
+vip_att_cluster_inference.py (2 copies)
+    - 03_campaign_analytics\scripts\vip_att_cluster_inference.py
+    - backup_campaign_scripts_20261204\vip_att_cluster_inference.py
+vip_att_ipw.py (2 copies)
+    - 03_campaign_analytics\scripts\vip_att_ipw.py
+    - backup_campaign_scripts_20261204\vip_att_ipw.py
+vip_matching_balance.py (2 copies)
+    - 03_campaign_analytics\scripts\vip_matching_balance.py
+    - backup_campaign_scripts_20261204\vip_matching_balance.py
+vip_propensity.py (2 copies)
+    - 03_campaign_analytics\scripts\vip_propensity.py
+    - backup_campaign_scripts_20261204\vip_propensity.py
+
+8. AUDIT OUTPUTS
+------------------------------------------------------------------------
+file_inventory.csv
+directory_summary.csv
+python_file_analysis.csv
+csv_metadata.csv
+duplicate_filenames.csv
+project_audit_report.txt

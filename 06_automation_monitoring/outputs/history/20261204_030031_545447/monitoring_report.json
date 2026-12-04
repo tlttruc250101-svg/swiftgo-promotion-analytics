@@ -1,0 +1,311 @@
+{
+  "project": "SwiftGo",
+  "run_id": "20261204_030031_545447",
+  "mode": "local",
+  "started_at": "2026-12-03T20:00:31.666148+00:00",
+  "finished_at": "2026-12-03T20:00:32.087103+00:00",
+  "duration_seconds": 0.42096849996596575,
+  "summary": {
+    "overall_status": "PASS",
+    "total_checks": 21,
+    "pass": 21,
+    "warning": 0,
+    "fail": 0
+  },
+  "results": [
+    {
+      "check_name": "customers: file existence",
+      "category": "file",
+      "status": "PASS",
+      "actual": "exists",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\01_data_generation_economics\\outputs\\main_data_generator_out_development\\customers.csv",
+      "timestamp": "2026-12-03T20:00:31.669439+00:00"
+    },
+    {
+      "check_name": "customers: minimum row count",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": 5000,
+      "expected": ">= 1",
+      "message": "CSV row count validation",
+      "timestamp": "2026-12-03T20:00:31.672323+00:00"
+    },
+    {
+      "check_name": "customers: schema validation",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": [
+        "customer_id",
+        "city",
+        "registration_date"
+      ],
+      "expected": [
+        "customer_id"
+      ],
+      "message": "Required columns are present",
+      "timestamp": "2026-12-03T20:00:31.672346+00:00"
+    },
+    {
+      "check_name": "customers: primary key uniqueness",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": {
+        "null_count": 0,
+        "duplicate_count": 0
+      },
+      "expected": {
+        "null_count": 0,
+        "duplicate_count": 0
+      },
+      "message": "Primary key validation",
+      "timestamp": "2026-12-03T20:00:31.674272+00:00"
+    },
+    {
+      "check_name": "orders: file existence",
+      "category": "file",
+      "status": "PASS",
+      "actual": "exists",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\01_data_generation_economics\\outputs\\main_data_generator_out_development\\orders.csv",
+      "timestamp": "2026-12-03T20:00:31.674618+00:00"
+    },
+    {
+      "check_name": "orders: minimum row count",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": 50577,
+      "expected": ">= 1",
+      "message": "CSV row count validation",
+      "timestamp": "2026-12-03T20:00:31.743220+00:00"
+    },
+    {
+      "check_name": "orders: schema validation",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "city",
+        "campaign_id",
+        "redemption_id",
+        "discount_vnd",
+        "observed_segment",
+        "aov_vnd",
+        "gross_merchandise_value_vnd",
+        "delivery_fee_vnd",
+        "merchant_commission_vnd",
+        "fulfillment_cost_vnd",
+        "payment_support_cost_vnd",
+        "contribution_margin_vnd",
+        "net_contribution_after_promo_vnd"
+      ],
+      "expected": [
+        "order_id"
+      ],
+      "message": "Required columns are present",
+      "timestamp": "2026-12-03T20:00:31.743273+00:00"
+    },
+    {
+      "check_name": "orders: primary key uniqueness",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": {
+        "null_count": 0,
+        "duplicate_count": 0
+      },
+      "expected": {
+        "null_count": 0,
+        "duplicate_count": 0
+      },
+      "message": "Primary key validation",
+      "timestamp": "2026-12-03T20:00:31.747735+00:00"
+    },
+    {
+      "check_name": "campaign_assignments: file existence",
+      "category": "file",
+      "status": "PASS",
+      "actual": "exists",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\01_data_generation_economics\\outputs\\main_data_generator_out_development\\campaign_assignments.csv",
+      "timestamp": "2026-12-03T20:00:31.748209+00:00"
+    },
+    {
+      "check_name": "campaign_assignments: minimum row count",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": 3976,
+      "expected": ">= 1",
+      "message": "CSV row count validation",
+      "timestamp": "2026-12-03T20:00:31.752311+00:00"
+    },
+    {
+      "check_name": "campaign_assignments: schema validation",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": [
+        "customer_id",
+        "campaign_id",
+        "eligible",
+        "treatment",
+        "control",
+        "assignment_stratum",
+        "city",
+        "observed_segment",
+        "orders_90d",
+        "recency_days"
+      ],
+      "expected": [
+        "customer_id",
+        "campaign_id",
+        "eligible",
+        "treatment",
+        "control"
+      ],
+      "message": "Required columns are present",
+      "timestamp": "2026-12-03T20:00:31.752346+00:00"
+    },
+    {
+      "check_name": "campaign_outcomes: file existence",
+      "category": "file",
+      "status": "PASS",
+      "actual": "exists",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\01_data_generation_economics\\outputs\\main_data_generator_out_development\\campaign_outcomes.csv",
+      "timestamp": "2026-12-03T20:00:31.752557+00:00"
+    },
+    {
+      "check_name": "campaign_outcomes: minimum row count",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": 3976,
+      "expected": ">= 1",
+      "message": "CSV row count validation",
+      "timestamp": "2026-12-03T20:00:31.755511+00:00"
+    },
+    {
+      "check_name": "campaign_outcomes: schema validation",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": [
+        "customer_id",
+        "campaign_id",
+        "eligible",
+        "treatment",
+        "control",
+        "assignment_stratum",
+        "city",
+        "observed_segment",
+        "orders_90d",
+        "recency_days",
+        "baseline_order_count",
+        "exposed",
+        "redeemed",
+        "observed_orders_in_window",
+        "discount_vnd",
+        "discount_spend_vnd",
+        "aov_vnd",
+        "contribution_margin_per_order_vnd",
+        "baseline_contribution_vnd"
+      ],
+      "expected": [
+        "customer_id",
+        "campaign_id",
+        "eligible",
+        "treatment",
+        "control"
+      ],
+      "message": "Required columns are present",
+      "timestamp": "2026-12-03T20:00:31.755534+00:00"
+    },
+    {
+      "check_name": "voucher_redemptions: file existence",
+      "category": "file",
+      "status": "PASS",
+      "actual": "exists",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\01_data_generation_economics\\outputs\\main_data_generator_out_development\\voucher_redemptions.csv",
+      "timestamp": "2026-12-03T20:00:31.755708+00:00"
+    },
+    {
+      "check_name": "voucher_redemptions: minimum row count",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": 700,
+      "expected": ">= 0",
+      "message": "CSV row count validation",
+      "timestamp": "2026-12-03T20:00:31.756644+00:00"
+    },
+    {
+      "check_name": "voucher_redemptions: schema validation",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": [
+        "redemption_id",
+        "order_id",
+        "customer_id",
+        "campaign_id",
+        "redemption_date",
+        "discount_vnd"
+      ],
+      "expected": [],
+      "message": "Required columns are present",
+      "timestamp": "2026-12-03T20:00:31.756653+00:00"
+    },
+    {
+      "check_name": "customer_daily_activity: file existence",
+      "category": "file",
+      "status": "PASS",
+      "actual": "exists",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\01_data_generation_economics\\outputs\\main_data_generator_out_development\\customer_daily_activity.csv",
+      "timestamp": "2026-12-03T20:00:31.756807+00:00"
+    },
+    {
+      "check_name": "customer_daily_activity: minimum row count",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": 1675000,
+      "expected": ">= 0",
+      "message": "CSV row count validation",
+      "timestamp": "2026-12-03T20:00:32.066533+00:00"
+    },
+    {
+      "check_name": "customer_daily_activity: schema validation",
+      "category": "data_quality",
+      "status": "PASS",
+      "actual": [
+        "customer_id",
+        "activity_date",
+        "orders",
+        "active"
+      ],
+      "expected": [],
+      "message": "Required columns are present",
+      "timestamp": "2026-12-03T20:00:32.066568+00:00"
+    },
+    {
+      "check_name": "Treatment-control assignment reconciliation",
+      "category": "business_reconciliation",
+      "status": "PASS",
+      "actual": {
+        "total_source_rows": 3976,
+        "eligible_assignments": 3976,
+        "treatment": 3047,
+        "control": 929,
+        "overlap": 0,
+        "unassigned": 0,
+        "invalid_group_values": 0
+      },
+      "expected": {
+        "eligible_assignments": "Treatment + Control",
+        "overlap": 0,
+        "unassigned": 0,
+        "invalid_group_values": 0
+      },
+      "message": "Treatment-control assignment is mutually exclusive and exhaustive.",
+      "timestamp": "2026-12-03T20:00:32.086542+00:00"
+    }
+  ]
+}

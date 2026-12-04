@@ -1,0 +1,14 @@
+﻿check_name,category,status,actual,expected,message,timestamp
+BigQuery connection,bigquery,PASS,thanh-truc-1,connected,Both datasets are accessible,2026-12-03T20:00:58.320526+00:00
+Staging table count,bigquery,PASS,18,>= 9,Dataset: swiftgo_dev,2026-12-03T20:00:58.487538+00:00
+Analytics table: dim_campaign,bigquery,PASS,"{'type': 'TABLE', 'rows': 2}",TABLE with accessible metadata,thanh-truc-1.swiftgo_analytics.dim_campaign,2026-12-03T20:00:58.695150+00:00
+Analytics row count: dim_campaign,bigquery,PASS,2,> 0,thanh-truc-1.swiftgo_analytics.dim_campaign,2026-12-03T20:00:59.831470+00:00
+Analytics table: fact_campaign_performance,bigquery,PASS,"{'type': 'TABLE', 'rows': 3976}",TABLE with accessible metadata,thanh-truc-1.swiftgo_analytics.fact_campaign_performance,2026-12-03T20:01:00.016423+00:00
+Analytics row count: fact_campaign_performance,bigquery,PASS,3976,> 0,thanh-truc-1.swiftgo_analytics.fact_campaign_performance,2026-12-03T20:01:00.900390+00:00
+Analytics table: fact_order_economics,bigquery,PASS,"{'type': 'TABLE', 'rows': 50577}",TABLE with accessible metadata,thanh-truc-1.swiftgo_analytics.fact_order_economics,2026-12-03T20:01:01.107591+00:00
+Analytics row count: fact_order_economics,bigquery,PASS,50577,> 0,thanh-truc-1.swiftgo_analytics.fact_order_economics,2026-12-03T20:01:02.299761+00:00
+Analytics table: fact_promotion_budget,bigquery,PASS,"{'type': 'TABLE', 'rows': 8}",TABLE with accessible metadata,thanh-truc-1.swiftgo_analytics.fact_promotion_budget,2026-12-03T20:01:02.491823+00:00
+Analytics row count: fact_promotion_budget,bigquery,PASS,8,> 0,thanh-truc-1.swiftgo_analytics.fact_promotion_budget,2026-12-03T20:01:03.344782+00:00
+Analytics view: vw_campaign_performance_dashboard,bigquery,PASS,VIEW,VIEW and query executable,thanh-truc-1.swiftgo_analytics.vw_campaign_performance_dashboard,2026-12-03T20:01:04.915229+00:00
+Analytics view: vw_campaign_economics_dashboard,bigquery,PASS,VIEW,VIEW and query executable,thanh-truc-1.swiftgo_analytics.vw_campaign_economics_dashboard,2026-12-03T20:01:06.510853+00:00
+Analytics view: vw_campaign_regional_dashboard,bigquery,PASS,VIEW,VIEW and query executable,thanh-truc-1.swiftgo_analytics.vw_campaign_regional_dashboard,2026-12-03T20:01:07.896233+00:00

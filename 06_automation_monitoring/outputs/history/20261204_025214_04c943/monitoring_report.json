@@ -1,0 +1,80 @@
+{
+  "project": "SwiftGo",
+  "run_id": "20261204_025214_04c943",
+  "mode": "local",
+  "started_at": "2026-12-03T19:52:14.316752+00:00",
+  "finished_at": "2026-12-03T19:52:14.323726+00:00",
+  "duration_seconds": 0.006981199840083718,
+  "summary": {
+    "overall_status": "FAIL",
+    "total_checks": 7,
+    "pass": 0,
+    "warning": 3,
+    "fail": 4
+  },
+  "results": [
+    {
+      "check_name": "customers: file existence",
+      "category": "file",
+      "status": "FAIL",
+      "actual": "missing",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\outputs\\main_data_generator_out_development\\customers.csv",
+      "timestamp": "2026-12-03T19:52:14.322201+00:00"
+    },
+    {
+      "check_name": "orders: file existence",
+      "category": "file",
+      "status": "FAIL",
+      "actual": "missing",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\outputs\\main_data_generator_out_development\\orders.csv",
+      "timestamp": "2026-12-03T19:52:14.322534+00:00"
+    },
+    {
+      "check_name": "campaign_assignments: file existence",
+      "category": "file",
+      "status": "FAIL",
+      "actual": "missing",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\outputs\\main_data_generator_out_development\\campaign_assignments.csv",
+      "timestamp": "2026-12-03T19:52:14.322858+00:00"
+    },
+    {
+      "check_name": "campaign_outcomes: file existence",
+      "category": "file",
+      "status": "FAIL",
+      "actual": "missing",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\outputs\\main_data_generator_out_development\\campaign_outcomes.csv",
+      "timestamp": "2026-12-03T19:52:14.323017+00:00"
+    },
+    {
+      "check_name": "voucher_redemptions: file existence",
+      "category": "file",
+      "status": "WARNING",
+      "actual": "missing",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\outputs\\main_data_generator_out_development\\voucher_redemptions.csv",
+      "timestamp": "2026-12-03T19:52:14.323171+00:00"
+    },
+    {
+      "check_name": "customer_daily_activity: file existence",
+      "category": "file",
+      "status": "WARNING",
+      "actual": "missing",
+      "expected": "exists",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\outputs\\main_data_generator_out_development\\customer_daily_activity.csv",
+      "timestamp": "2026-12-03T19:52:14.323321+00:00"
+    },
+    {
+      "check_name": "Treatment-control assignment reconciliation",
+      "category": "business_reconciliation",
+      "status": "WARNING",
+      "actual": "source file missing",
+      "expected": "source file available",
+      "message": "D:\\Bao\\3. PhD Application\\Ahamove\\Prototype\\outputs\\main_data_generator_out_development\\campaign_assignments.csv",
+      "timestamp": "2026-12-03T19:52:14.323513+00:00"
+    }
+  ]
+}

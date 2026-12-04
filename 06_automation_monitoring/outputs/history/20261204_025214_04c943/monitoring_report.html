@@ -1,0 +1,64 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>SwiftGo Monitoring Report</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          margin: 32px;
+          color: #222;
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          margin-top: 20px;
+        }
+        th, td {
+          border: 1px solid #ddd;
+          padding: 9px;
+          text-align: left;
+          font-size: 13px;
+          overflow-wrap: anywhere;
+        }
+        th {
+          background: #f2f2f2;
+        }
+        .summary {
+          padding: 14px;
+          background: #f7f7f7;
+          margin: 16px 0;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>SwiftGo Monitoring Report</h1>
+      <div class="summary">
+        <h2>Status: FAIL</h2>
+        <p>Total: 7</p>
+        <p>PASS: 0</p>
+        <p>WARNING: 3</p>
+        <p>FAIL: 4</p>
+        <p>Run ID: 20261204_025214_04c943</p>
+        <p>Mode: local</p>
+        <p>Duration: 0.01s</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Actual</th>
+            <th>Expected</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>customers: file existence</td><td>file</td><td>FAIL</td><td>missing</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\customers.csv</td></tr><tr><td>orders: file existence</td><td>file</td><td>FAIL</td><td>missing</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\orders.csv</td></tr><tr><td>campaign_assignments: file existence</td><td>file</td><td>FAIL</td><td>missing</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\campaign_assignments.csv</td></tr><tr><td>campaign_outcomes: file existence</td><td>file</td><td>FAIL</td><td>missing</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\campaign_outcomes.csv</td></tr><tr><td>voucher_redemptions: file existence</td><td>file</td><td>WARNING</td><td>missing</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\voucher_redemptions.csv</td></tr><tr><td>customer_daily_activity: file existence</td><td>file</td><td>WARNING</td><td>missing</td><td>exists</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\customer_daily_activity.csv</td></tr><tr><td>Treatment-control assignment reconciliation</td><td>business_reconciliation</td><td>WARNING</td><td>source file missing</td><td>source file available</td><td>D:\Bao\3. PhD Application\Ahamove\Prototype\outputs\main_data_generator_out_development\campaign_assignments.csv</td></tr>
+        </tbody>
+      </table>
+    </body>
+    </html>
+    

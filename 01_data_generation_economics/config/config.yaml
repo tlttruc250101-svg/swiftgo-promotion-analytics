@@ -1,0 +1,454 @@
+
+# SwiftGo - Promotion Incrementality & Commercial Analytics
+# Single source of truth for business assumptions and synthetic DGP parameters.
+# All values are SYNTHETIC modelling assumptions, not Ahamove or industry data.
+#
+# v3.3.0 = v3.2.0 +
+#   - Explicit observed-segment rules
+#   - Explicit VIP observational assignment coefficients and calibration grid
+#   - Locked benchmark gamma / b3 / propensity clipping
+#   - Clarified planning-only versus operational parameters
+#
+# Important:
+#   - Synthetic assumptions are not empirical estimates.
+#   - Calibration settings define the experimental design, not real-world facts.
+#   - The main generator must use the same DGP definitions as calibrate_design.py.
+
+project:
+  name: "SwiftGo Promotion Incrementality & Commercial Analytics"
+  version: "3.3.0"
+  currency: "VND"
+  timezone: "Asia/Ho_Chi_Minh"
+
+# -----------------------------------------------------------------------------
+# DATA AND PROFILES
+# -----------------------------------------------------------------------------
+
+data:
+  development:
+    n_customers: 5000
+    monte_carlo_seeds: 10
+
+  main:
+    n_customers: 20000
+    monte_carlo_seeds: 300
+    coverage_validation_seeds: 2000  # Experiment-only reruns; not main dataset regeneration
+
+  active_profile: "main"
+  random_seed: 42
+
+  historical_start: "2024-10-01"
+  analysis_start: "2025-01-01"
+  analysis_end: "2025-08-31"
+  warmup_days: 92
+
+  customer_city_weights:
+    Ho_Chi_Minh: 0.50
+    Hanoi: 0.30
+    Da_Nang: 0.12
+    Other: 0.08
+
+
+# -----------------------------------------------------------------------------
+# CUSTOMER POPULATION
+# -----------------------------------------------------------------------------
+
+customer:
+  segment_weights:
+    new_infrequent: 0.30
+    regular: 0.30
+    high_value: 0.15
+    at_risk: 0.15
+    dormant: 0.10
+
+  monthly_order_lambda:
+    # Latent archetype mean monthly order intensity.
+    # Each customer draws an individual lambda from a Gamma distribution.
+    new_infrequent: 0.40
+    regular: 1.25
+    high_value: 2.50
+    at_risk: 0.25
+    dormant: 0.05
+
+  monthly_lambda_customer_variation:
+    distribution: "gamma"
+    shape: 4.0  # Scale = segment mean lambda / shape
+
+  segment_lookback_days: 90
+
+
+# -----------------------------------------------------------------------------
+# OBSERVED CUSTOMER SEGMENTATION
+# -----------------------------------------------------------------------------
+# These rules classify customers using historical observable behavior.
+# They are distinct from latent customer archetypes above.
+#
+# Priority:
+#   1. Dormant: zero orders in lookback window
+#   2. At-risk: at least one order and recency exceeds threshold
+#   3. High-value: orders >= VIP threshold
+#   4. Regular: orders >= regular threshold
+#   5. New/infrequent: remaining customers
+#
+# The implementation must follow this priority consistently.
+
+observed_segment_rules:
+  lookback_days: 90
+  vip_min_orders_90d: 8
+  regular_min_orders_90d: 3
+  at_risk_min_recency_days: 45
+  recency_definition: "days_since_last_order_at_snapshot"
+  dormant_rule: "orders_90d == 0"
+  classification_priority:
+    - "dormant"
+    - "at_risk"
+    - "high_value"
+    - "regular"
+    - "new_infrequent"
+
+
+# -----------------------------------------------------------------------------
+# LATENT CUSTOMER TRAITS
+# -----------------------------------------------------------------------------
+# Latent variables must never be exported to analytics-facing tables.
+# They may be retained in a separate synthetic ground-truth file for validation.
+
+latent_customer:
+  affinity:
+    distribution: "normal"
+    mean: 0.0
+    sd: 1.0
+
+  lambda_affinity_effect:
+    form: "lognormal_mean_preserving"
+    # lambda_i = lambda_gamma_i * exp(gamma * affinity_i - gamma^2 / 2)
+    coefficient: 0.25
+    role: "benchmark"
+    note: "Synthetic affinity effect on baseline demand; not empirically estimated."
+
+  price_sensitivity:
+    sd: 0.25
+    clip: [0.5, 1.5]
+    corr_with_affinity: 0.30
+
+
+# -----------------------------------------------------------------------------
+# VIP OBSERVATIONAL ASSIGNMENT
+# -----------------------------------------------------------------------------
+# DGP used by calibration and intended main generator.
+#
+# pi_i = clip(
+#   sigmoid(
+#     b0
+#     + b_orders * z_orders
+#     + b_recency * z_recency
+#     + b3 * affinity_i
+#   ),
+#   propensity_clip_min,
+#   propensity_clip_max
+# )
+#
+# b0 is solved numerically so that mean clipped propensity is approximately
+# target_mean_pi in each generated target population.
+#
+# b3 is the latent-affinity assignment coefficient.
+# benchmark_b3 = 0.5 is the selected synthetic observational-design scenario.
+# It is not an estimate from Ahamove or any real platform data.
+
+vip_assignment:
+  model: "logistic_snapshot_plus_latent_affinity"
+
+  b_orders: 0.5
+  b_recency: -0.3
+  target_mean_pi: 0.50
+
+  calibration_b3_grid: [0.0, 0.5, 1.0, 1.5]
+  benchmark_b3: 0.5
+
+  benchmark_gamma: 0.25
+
+  intercept_method: "bisection"
+  intercept_search_bounds: [-40.0, 40.0]
+
+  standardization:
+    method: "within_target_population_zscore"
+    orders_feature: "log1p_orders_90d"
+    recency_feature: "recency_days_divided_by_30"
+
+  propensity_clip:
+    source: "treatment.assignment.propensity_clip"
+    use_configured_bounds_only: true
+
+  note: >
+    Calibration uses observed order-history features plus latent affinity.
+    Estimated propensity models deliberately exclude latent affinity.
+    The main generator must reproduce this same assignment mechanism.
+
+
+# -----------------------------------------------------------------------------
+# SEASONALITY
+# -----------------------------------------------------------------------------
+
+seasonality:
+  enabled: true
+  normalize_to_mean_one: true
+
+  monthly_multipliers:
+    1: 1.05
+    2: 0.92
+    3: 0.97
+    4: 0.97
+    5: 1.00
+    6: 0.98
+    7: 0.95
+    8: 0.95
+    9: 1.00
+    10: 1.00
+    11: 1.05
+    12: 1.08
+
+  tet:
+    pre_tet_start: "2025-01-19"
+    pre_tet_end: "2025-01-28"
+    pre_tet_multiplier: 1.20
+
+    holiday_start: "2025-01-29"
+    holiday_end: "2025-02-04"
+    holiday_multiplier: 0.45
+
+    recovery_start: "2025-02-05"
+    recovery_end: "2025-02-16"
+    recovery_start_multiplier: 0.70
+    recovery_end_multiplier: 1.00
+
+  payday:
+    first_day_of_month: 25
+    last_day_of_next_month: 3
+    multiplier: 1.10
+
+
+# -----------------------------------------------------------------------------
+# ECONOMICS
+# -----------------------------------------------------------------------------
+
+economics:
+  revenue:
+    delivery_fee_per_order: 18000
+    merchant_commission_rate: 0.025
+
+  variable_cost:
+    fulfillment_per_order: 12000
+    payment_and_support_per_order: 2000
+
+  aov_by_segment:
+    new_infrequent: 100000
+    regular: 120000
+    high_value: 180000
+    at_risk: 110000
+    dormant: 100000
+
+  # CM_s = delivery_fee + commission_rate * AOV_s - variable costs.
+  # Contribution margin is computed by code, never hard-coded.
+
+  campaign_budget:
+    monthly_cap_pct_of_gmv: 0.015
+    cap_scope: "total_promo_spend_per_calendar_month"
+    spend_attribution: "redemption_date"
+
+    # Planning-only allocation. Not an operational campaign budget split.
+    campaign_allocation:
+      enabled: false
+      planning_shares:
+        vip_targeted: 0.30
+        payday_randomized: 0.70
+      unused_cap_rollover: false
+
+
+# -----------------------------------------------------------------------------
+# TREATMENT AND POTENTIAL OUTCOMES
+# -----------------------------------------------------------------------------
+
+treatment:
+  potential_outcomes:
+    p0_formula: "1 - exp(-lambda_i * sum_t(s_t over window) / 30)"
+    p1_formula: "p0 + kappa_i * (1 - p0)"
+
+    kappa_reference: 0.10
+    kappa_fixed_sensitivity: [0.05, 0.10, 0.15, 0.20]
+
+    discount_sensitivity_vnd:
+      - 3000
+      - 5000
+      - 10000
+      - 12000
+      - 20000
+      - 30000
+
+    dose_response:
+      enabled: true
+      kappa_max: 0.37
+      half_saturation_vnd: 8000
+
+  exposure:
+    probability_after_issuance: 0.65
+    exposure_day_offset: 0
+
+  assignment:
+    propensity_symbol: "pi_i"
+    propensity_clip:
+      min: 0.10
+      max: 0.90
+
+  redemption:
+    incremental_customers_always_redeem: true
+    always_buyer_redeem_prob: 0.70
+    rho_sensitivity: [0.5, 0.7, 0.9]
+    enforce_redeem_probability_lower_bound: true
+
+  voucher_rule:
+    single_use_per_customer: true
+    applies_to: "first_eligible_order_in_window"
+    incremental_orders_per_persuadable: 1
+
+    # Baseline order process is shared between treatment and control.
+    # Y(0) = 1{N0 >= 1}.
+    # A persuadable customer (N0 = 0, U in [p0, p1)) receives
+    # exactly one incremental order under treatment.
+    # Under no_long_term_effect, post-window baseline orders are identical
+    # between the two potential-outcome scenarios.
+
+  long_term_scenarios:
+    - "no_long_term_effect"
+    - "pull_forward"
+    - "habit_formation"
+
+  primary_scenario: "no_long_term_effect"
+
+
+# -----------------------------------------------------------------------------
+# CAMPAIGNS
+# -----------------------------------------------------------------------------
+
+campaigns:
+  vip_targeted:
+    campaign_id: "VIP_2025_02"
+    start_date: "2025-02-17"
+    observation_window_days: 14
+    followup_window_days: 60
+
+    design: "observational_targeted"
+    target_segment: "high_value"
+    assignment_model: "logistic_snapshot_plus_latent_affinity"
+
+    assignment_parameters_ref: "vip_assignment"
+    assignment_benchmark_b3_ref: "vip_assignment.benchmark_b3"
+    estimand: "ATT"
+    discount_vnd: 3000
+
+  payday_randomized:
+    campaign_id: "PAYDAY_2025_05"
+    start_date: "2025-05-26"
+    observation_window_days: 14
+    followup_window_days: 60
+
+    design: "stratified_randomized"
+    eligibility: "active_customer"
+    eligibility_rule: "orders_90d >= 1"
+
+    treatment_share: 0.80
+    control_share: 0.20
+
+    stratification:
+      - "city"
+      - "observed_segment"
+
+    estimand: "ITT"
+    discount_vnd: 3000
+
+
+# -----------------------------------------------------------------------------
+# POWER AND INFERENCE
+# -----------------------------------------------------------------------------
+
+power:
+  alpha: 0.05
+  target_power: 0.80
+  method: "simulation"
+  test_sidedness: "two_sided"
+  calculate_before_finalizing_parameters: true
+
+
+# -----------------------------------------------------------------------------
+# ECONOMICS CHECK PARAMETERS
+# -----------------------------------------------------------------------------
+# These settings are used by economics_check.py / economics_sim.py.
+# vip_assigned_share is only a planning approximation for economics tables.
+# It is NOT the propensity-based assignment model used in calibration.
+
+economics_check:
+  structural_sim_n_per_segment: 200000
+
+  vip_assigned_share: 0.50
+  vip_assigned_share_role: "planning_only_placeholder"
+
+  power_sim_reps: 400
+  habit_max_plausible_orders_per_exposed: 0.15
+
+
+# -----------------------------------------------------------------------------
+# MONTE CARLO CALIBRATION AND VALIDATION
+# -----------------------------------------------------------------------------
+
+monte_carlo:
+  primary_coverage_truth: "superpopulation"
+  secondary_truth: "finite_sample"
+  report_both_truths: true
+
+  report:
+    - "mean_estimate"
+    - "mean_bias"
+    - "rmse"
+    - "empirical_ci_coverage"
+    - "mean_ci_width"
+    - "mean_standard_error"
+
+  vip_assignment_calibration:
+    script: "calibrate_design.py"
+    gamma_grid: [0.0, 0.15, 0.25, 0.35]
+    b3_grid: [0.0, 0.5, 1.0, 1.5]
+    benchmark_gamma: 0.25
+    benchmark_b3: 0.5
+    configured_clipping_only: true
+    seeds_per_cell: 2000
+    cumulative_checkpoints: [300, 500, 1000, 1500, 2000]
+    target_bias_mcse_pp: 0.05
+
+    # Oracle IPW is a synthetic diagnostic only.
+    oracle_ipw_role: "synthetic_benchmark_not_deployable"
+
+
+# -----------------------------------------------------------------------------
+# OUTPUT AND DATA GOVERNANCE
+# -----------------------------------------------------------------------------
+
+output:
+  full_analytics_dataset_seed: 42
+
+  export_all_monte_carlo_datasets: false
+  export_monte_carlo_estimates: true
+  export_ground_truth_separately: true
+
+  sql_dialect: "bigquery"
+  dashboard_dataset: "single_representative_seed"
+
+  data_governance:
+    analytics_tables_exclude:
+      - "latent_affinity"
+      - "latent_segment"
+      - "latent_price_sensitivity"
+      - "true_assignment_propensity"
+      - "potential_outcomes"
+      - "oracle_weights"
+
+    ground_truth_separate_from_analytics: true
+    ground_truth_file_role: "validation_only"

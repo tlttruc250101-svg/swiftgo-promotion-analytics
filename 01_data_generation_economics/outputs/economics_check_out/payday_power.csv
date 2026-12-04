@@ -1,0 +1,9 @@
+,0
+n,14006.0
+n_treat,11205.0
+n_control,2801.0
+expected_ITT_pp,4.054432701374963
+mean_estimate_pp,4.167856032802717
+mean_SE_pp,1.0296436797457917
+MDE_pp,2.884634513099253
+power,0.98
