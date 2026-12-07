@@ -37,12 +37,12 @@ Prototype/
 │
 ├── 01_data_generation_economics/
 │   ├── config/
-│   │   └── config.yaml
+│   │   └── 1. config.yaml
 │   ├── scripts/
-│   │   ├── calibrate_design.py
-│   │   ├── economics_check.py
-│   │   ├── economics_sim.py
-│   │   └── main_data_generator.py
+│   │   ├── 2. economics_check.py
+│   │   ├── 3. economics_sim.py
+│   │   ├── 4. calibrate_design.py
+│   │   └── 5. main_data_generator.py
 │   └── outputs/
 │       ├── main_data_generator_out_development/
 │       ├── calibration_out/
@@ -50,11 +50,11 @@ Prototype/
 │
 ├── 02_data_engineering_bigquery/
 │   ├── scripts/
-│   │   ├── convert_staging_tables.py
-│   │   ├── create_tables_bigquery.py
-│   │   ├── load_csv_to_bigquery.py
-│   │   ├── normalize_int64_csv.py
-│   │   └── normalize_monthly_budget.py
+│   │   ├── 1. create_tables_bigquery.py
+│   │   ├── 2. convert_staging_tables.py
+│   │   ├── 3. normalize_int64_csv.py
+│   │   ├── 4. normalize_monthly_budget.py
+│   │   └── 5. load_csv_to_bigquery.py
 │   └── sql/
 │       └── 00_schema/
 │           └── schema.sql
@@ -62,6 +62,15 @@ Prototype/
 ├── 03_campaign_analytics/
 │   ├── inputs/
 │   ├── scripts/
+│   │   ├── 1. payday_interaction_analysis.py
+│   │   ├── 2. vip_propensity.py
+│   │   ├── 3. vip_matching_balance.py
+│   │   ├── 4. vip_att_analysis.py
+│   │   ├── 5. vip_att_cluster_inference.py
+│   │   ├── 6. vip_att_ipw.py
+│   │   ├── 7. vip_att_aipw.py
+│   │   ├── 8. vip_aipw_sensitivity.py
+│   │   └── 9. vip_aipw_support_sensitivity.py
 │   └── outputs/
 │
 ├── 04_bi_dashboard/
